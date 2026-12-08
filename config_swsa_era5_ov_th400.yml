@@ -1,0 +1,59 @@
+# =====================================================================
+# AR-DATT experiment: ERA5 (ARCO-ERA5) IVT, southwestern South America
+# FULL CATALOGUE, fixed threshold 400 kg m-1 s-1, overlap tracking
+#
+# IVT files: 27S-60S, 180W-67W, 0.25 deg, 3-hourly, 1980-2025
+# (era5_ivt_download.py; see ERA5_IVT/swsa_3h_0p25/dataset_info.json)
+# Requires AR-DATT v2.1 or later.
+#
+# Location on Drive: MyDrive/ARDATT/config_swsa_era5_ov_th400.yml
+# Relative paths below are resolved against THIS folder (MyDrive/ARDATT).
+# =====================================================================
+
+run:
+  dates: {start: "1980-01-01 00:00", end: "2025-12-31 21:00", freq: "3h"}
+
+  # Monthly IVT files copied from Drive to the Colab VM's local disk
+  ivt_file: "/content/ivt/ivt_%Y_%m.nc"
+
+  shapefile: "./shp/Chile_continental_dissolved.shp"
+  output_dir: "./runs/full_ov_th400/"
+  png_subdir: "png"
+  label: "SWSA_ERA5_ov_th400"
+
+  land_min_fraction: 0.0
+  land_subsamples: 4
+  domain_filter: "auto"
+
+  threshold_file: null          # fixed threshold: detection.ivt_threshold is used
+  threshold_floor: null
+
+detection:
+  ivt_threshold: 400            # kg m-1 s-1, everywhere
+  smooth_size: 5
+  require_raw_above_threshold: true
+  min_area_km2: 120000
+  min_length_km: null           # geometric criteria applied in post-processing
+  min_aspect_ratio: null
+  connectivity: 8
+  # v2.2 options, all off (same results as v2.1); see config_swsa_era5_ov_p85_dir.yml
+  direction_filter: false
+  min_poleward_ivt: 50
+  direction_range: null
+  min_direction_coherence: null
+  split_erosion: 0
+
+tracking:
+  cost: overlap                 # v2.1: admits pairs by shared cells (min_overlap of the
+  min_overlap: 0.1              #   smaller object), ranks them by intersection over union
+  max_disappeared: 1
+  lineage: true
+  lineage_min_overlap: 0.1
+  boundary_policy: flag         # objects cut by the 27S / 67W / 180W / 60S edges are flagged
+
+plot:
+  make_plots: false             # 134 000 maps would take a day; draw selected events instead
+  latlims: [-60, -27]
+  lonlims: [-180, -67]
+  coastlines: true
+  dpi: 120

@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the software paper and this release."
+title: "AR-DATT: Atmospheric River Detection and Tracking Tool"
+version: "2.2"
+date-released: "2026-11-06"
+license: MIT
+repository-code: "https://github.com/rvalenzuelar/AR-DATT2"
+keywords:
+  - atmospheric rivers
+  - integrated water vapor transport
+  - object tracking
+  - landfall
+authors:
+  - family-names: "Valenzuela"
+    given-names: "Raúl"
+    orcid: "https://orcid.org/0000-0003-1670-7476"
+    affiliation: "Universidad de O'Higgins"
+preferred-citation:
+  type: article
+  title: "AR-DATT: A lightweight and extensible object-based framework for Atmospheric River detection, tracking and landfall diagnostics"
+  journal: "Computers & Geosciences"
+  status: in-preparation
+  authors:
+    - family-names: "Valenzuela"
+      given-names: "Raúl"
+      orcid: "https://orcid.org/0000-0003-1670-7476"
+    - family-names: "Valle"
+      given-names: "Carlos"
+    - family-names: "Martinez-Villalobos"
+      given-names: "Cristian"

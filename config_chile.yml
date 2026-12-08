@@ -1,0 +1,83 @@
+# =====================================================================
+# AR-DATT experiment: ERA5 over the Chile domain, January 2023
+#
+# Settings of the January 2023 PIKART comparison in the AR-DATT paper
+# (Table 2). Thresholds 250 and 500 are run with
+#     python run_ardatt.py config_chile.yml --set detection.ivt_threshold=250
+#
+# Everything the run needs is in this file. To run it:
+#     python run_ardatt.py config_chile.yml
+#
+# Relative paths are resolved against the folder holding THIS file, so the
+# command works from any directory. Every key below is optional except
+# run.dates and run.ivt_file; anything left out uses the documented default.
+# Numbers: write 120000, not 1.2e5 (YAML reads 1.2e5 as text).
+# =====================================================================
+
+run:
+  # Period to process. freq: 1h, 3h, 6h, ... (any pandas frequency)
+  dates: {start: "2023-01-01 00:00", end: "2023-01-31 18:00", freq: "6h"}
+
+  # NetCDF file(s) with IVT. %Y and %m are filled in per month, so one
+  # pattern covers a multi-month period; each file is opened once.
+  ivt_file: "./data/ivt_chile_%Y_%m.nc"
+
+  # Coastline used for landfall statistics. null = skip landfall entirely.
+  shapefile: "./shp/Chile_continental_dissolved.shp"
+
+  output_dir: "./output/chile_jan2023/"
+
+  # One map per time step adds up (a month of 6-hourly data is 120 files), so
+  # they go in their own folder inside output_dir. null = beside the tables.
+  png_subdir: "png"
+  label: "Chile"                  # appended to every output file name
+
+  # Land mask on the IVT grid.
+  #   land_min_fraction: 0   -> a cell is land if any part of it is land
+  #                      0.5 -> at least half the cell must be land
+  land_min_fraction: 0.0
+  land_subsamples: 4           # sample points per cell side
+
+  # Keep only objects whose centroid is west of a longitude.
+  #   "auto" -> the eastern edge of the shapefile (v1.1 behaviour), and
+  #             switched off automatically on global grids
+  #   null   -> no filter;   a number -> that longitude
+  domain_filter: "auto"
+
+detection:
+  ivt_threshold: 450           # kg m-1 s-1
+  smooth_size: 5               # box filter width in grid cells; null = none
+  require_raw_above_threshold: true
+  min_area_km2: 120000
+  # Geometric AR criteria: objects that fail are KEPT and flagged
+  # (passes_geometry = false), so their effect can be studied afterwards.
+  min_length_km: null          # e.g. 2000
+  min_aspect_ratio: null       # e.g. 2
+  connectivity: 8              # 8 = diagonal neighbours count, 4 = edges only
+
+tracking:
+  cost: distance               # "distance" (centroids) or "overlap" (shared cells)
+  gate: distance               # Table 2: maximum displacement 1000 km per step
+  max_speed_km_h: 100          # upper bound on propagation (~28 m/s), not a typical speed
+  max_distance_km: 1000        # used only when gate: distance
+  min_overlap: 0.1             # used only when cost: overlap
+  max_disappeared: 1           # consecutive missed steps before a track is closed
+  lineage: true                # tag genesis / continuation / split / merge
+  lineage_min_overlap: 0.1
+  # An object touching the edge of the domain is CUT by it, so its centroid and
+  # shape describe only the visible part; as an AR leaves, its centroid slows
+  # and can even move backwards. Affected steps are always flagged
+  # (touches_boundary, boundary_edges) and the summary reports
+  # *_interior_* motion computed without them.
+  #   flag  -> keep tracking the remnant (default)
+  #   close -> stop measuring the track at the first contact after it has been
+  #            inside the domain; its remnants are absorbed, not turned into
+  #            new tracks. ARs entering through the upstream edge are unaffected.
+  boundary_policy: flag
+
+plot:
+  make_plots: true
+  latlims: [-80, 0]
+  lonlims: [-180, -60]
+  coastlines: true
+  dpi: 150

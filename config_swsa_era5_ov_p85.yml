@@ -1,0 +1,70 @@
+# =====================================================================
+# AR-DATT experiment: ERA5 (ARCO-ERA5) IVT, southwestern South America
+# FULL CATALOGUE, monthly 85th-percentile threshold (Viale et al. 2018),
+# overlap tracking
+#
+# Threshold as in Viale et al. (2018, J. Hydrometeor., 19, 1671-1687): for each
+# calendar month and grid cell, the 85th percentile of IVT over all time steps
+# in a 5-month window (target month +/- 2), with no fixed lower limit. Here
+# the base period is the whole catalogue, 1980-2025 (Viale et al. used their
+# analysis period, 2001-2016). Only the threshold follows Viale et al.: their
+# IVT-direction, axis-length, narrowness and frontal-zone criteria are not
+# part of AR-DATT.
+#
+# The threshold file is made once with ivt_percentile_climatology.py:
+#   python code/ivt_percentile_climatology.py --ivt-dir /content/ivt \
+#       --start-year 1980 --end-year 2025 --percentile 85 --window 2 \
+#       --out thresholds/ivt_p85_w2_1980-2025.nc
+#
+# IVT files: 27S-60S, 180W-67W, 0.25 deg, 3-hourly, 1980-2025
+# Requires AR-DATT v2.1 or later.
+# Location on Drive: MyDrive/ARDATT/config_swsa_era5_ov_p85.yml
+# Relative paths below are resolved against THIS folder (MyDrive/ARDATT).
+# =====================================================================
+
+run:
+  dates: {start: "1980-01-01 00:00", end: "2025-12-31 21:00", freq: "3h"}
+
+  ivt_file: "/content/ivt/ivt_%Y_%m.nc"
+
+  shapefile: "./shp/Chile_continental_dissolved.shp"
+  output_dir: "./runs/full_ov_p85/"
+  png_subdir: "png"
+  label: "SWSA_ERA5_ov_p85"
+
+  land_min_fraction: 0.0
+  land_subsamples: 4
+  domain_filter: "auto"
+
+  threshold_file: "./thresholds/ivt_p85_w2_1980-2025.nc"
+  threshold_floor: null         # Viale et al. (2018): no floor. Guan & Waliser (2015): 100
+
+detection:
+  ivt_threshold: 350            # NOT used: threshold_file replaces it
+  smooth_size: 5
+  require_raw_above_threshold: true
+  min_area_km2: 120000
+  min_length_km: null           # geometric criteria applied in post-processing
+  min_aspect_ratio: null
+  connectivity: 8
+  # v2.2 options, all off (same results as v2.1); see config_swsa_era5_ov_p85_dir.yml
+  direction_filter: false
+  min_poleward_ivt: 50
+  direction_range: null
+  min_direction_coherence: null
+  split_erosion: 0
+
+tracking:
+  cost: overlap
+  min_overlap: 0.1
+  max_disappeared: 1
+  lineage: true
+  lineage_min_overlap: 0.1
+  boundary_policy: flag
+
+plot:
+  make_plots: false
+  latlims: [-60, -27]
+  lonlims: [-180, -67]
+  coastlines: true
+  dpi: 120

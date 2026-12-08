@@ -1,0 +1,26 @@
+# Conda environment for AR-DATT v2.2
+#     micromamba create -f environment.yml && micromamba activate ardatt
+# Versions are those of the environment in which the 66 tests passed
+# (Python 3.11, December 2026). Newer versions are expected to work.
+name: ardatt
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy=2.4
+  - scipy=1.17
+  - pandas=3.0
+  - xarray=2026.4
+  - netcdf4=1.7
+  - pyyaml=6.0
+  - shapely=2.1
+  - fiona=1.10
+  - pyproj=3.7
+  - pytest
+  # maps only
+  - matplotlib=3.10
+  - cartopy=0.25
+  - pip
+  - pip:
+      - ultraplot==2.2.0
+  # ERA5 download from ARCO-ERA5 only: gcsfs, zarr

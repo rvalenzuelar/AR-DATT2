@@ -1,0 +1,53 @@
+# Reproducing the results of the AR-DATT software paper
+
+Valenzuela, Valle and Martinez-Villalobos, *AR-DATT: A lightweight and extensible
+object-based framework for Atmospheric River detection, tracking and landfall
+diagnostics*, Computers & Geosciences (in preparation).
+
+All results use AR-DATT v2.2 (this release), except the v1.1 column of the
+computational benchmark, which uses AR-DATT v1.1 (https://github.com/rvalenzuelar/AR-DATT,
+tag `v1.1`).
+
+## Input data
+
+| Data | Source | How to get it |
+|---|---|---|
+| ERA5 IVT, 0.25° | ARCO-ERA5 (Carver and Merose 2023) | `../era5_ivt_download.py` or `../ERA5_IVT_download.ipynb` |
+| PIKART catalogue | Vallejo-Bernal et al. (2025), https://github.com/PIKART-Catalog/PIKART-algorithm | Public catalogue files |
+| Viale et al. (2018) Fig. 7 | Digitized values | Written by `viale2018/ARDATT_run_viale2018_domain.ipynb` (cell 6) |
+
+## Results and the files that produce them
+
+| Paper item | Content | Files |
+|---|---|---|
+| Fig. 2 | Detection example, 1200 UTC 9 July 2006 | `viale2018/ARDATT_case_viale2018_domain.ipynb` |
+| Fig. 3 | Spatial frequency of landfalling ARs, Chile and California | PENDING: source script to confirm (candidate `../postprocess_spatial.py`) |
+| Table 2 | January 2023 settings | `../config_chile.yml`, `../config_california.yml` |
+| Table 3, Figs. 4–7 | January 2023 comparison with PIKART, thresholds 250, 450 and 500 | AR-DATT runs: `../config_*.yml` (commands below). Comparison with PIKART: `jan2023/` |
+| Fig. 8 | Landfall climatology, 2001–2016, against Viale et al. (2018) | `viale2018/ARDATT_p85_viale2018_domain.ipynb` (p85 threshold), then `viale2018/ARDATT_run_viale2018_domain.ipynb` (runs, comparison, tables with `make_viale_tables.py` and `postprocess_landfall_viale.py`) |
+| Table 4, Fig. 9 | Computational benchmark, 2023, v1.1 and v2.2 | Benchmark harness: `benchmark/`. Figure: `figures/make_fig09_performance.py` |
+
+## January 2023 runs
+
+With the January 2023 IVT files in `../data/` (`ivt_chile_2023_01.nc`,
+`ivt_california_2023_01.nc`):
+
+    cd ..
+    for r in chile california; do
+      for t in 250 450 500; do
+        python run_ardatt.py config_$r.yml --no-plots \
+          --set detection.ivt_threshold=$t --set run.output_dir=./output/${r}_jan2023_th$t/
+      done
+    done
+
+## Viale et al. (2018) comparison
+
+The notebooks run on Google Colab with the files on Google Drive
+(`MyDrive/ARDATT/code/v2.2` for this repository and `MyDrive/ERA5_IVT/...` for the IVT
+files). Run them in this order:
+
+1. `ARDATT_p85_viale2018_domain.ipynb`: downloads IVT for 10°N–60°S, 180–35°W and writes
+   the monthly 85th-percentile field for 2001–2016.
+2. `ARDATT_run_viale2018_domain.ipynb`: writes the configurations, runs AR-DATT
+   2001–2016 every 6 h, and writes the comparison figure and tables.
+3. `ARDATT_case_viale2018_domain.ipynb`: re-runs one case with maps (Fig. 2).
