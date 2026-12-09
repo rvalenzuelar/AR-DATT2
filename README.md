@@ -15,7 +15,8 @@ landfall diagnostics*, Computers & Geosciences (in preparation). `paper/README.m
 explains how to reproduce its results.
 
 The earlier version v1.1 (6 January 2025) lives in
-https://github.com/rvalenzuelar/AR-DATT (tag `v1.1`).
+https://github.com/rvalenzuelar/AR-DATT (tag `v1.1`, DOI
+[10.5281/zenodo.25012066](https://doi.org/10.5281/zenodo.25012066)).
 
 ## Installation
 
