@@ -21,7 +21,7 @@ tag `v1.1`, DOI 10.5281/zenodo.25012066).
 | Paper item | Content | Files |
 |---|---|---|
 | Fig. 2 | Detection example, 1200 UTC 9 July 2006 | `viale2018/ARDATT_case_viale2018_domain.ipynb` |
-| Fig. 3 | Spatial frequency of landfalling ARs, Chile and California | PENDING: source script to confirm (candidate `../postprocess_spatial.py`) |
+| Fig. 3 | Spatial frequency of landfalling ARs, Chile and California | To be added |
 | Table 2 | January 2023 settings | `../config_chile.yml`, `../config_california.yml` |
 | Table 3, Figs. 4–7 | January 2023 comparison with PIKART, thresholds 250, 450 and 500 | AR-DATT runs: `../config_*.yml` (commands below). Comparison with PIKART: `jan2023/` |
 | Fig. 8 | Landfall climatology, 2001–2016, against Viale et al. (2018), run `viale_p85_dir0` | `viale2018/ARDATT_p85_viale2018_domain.ipynb` (p85 threshold), then `viale2018/ARDATT_run_viale2018_domain_minpole0.ipynb` (run, comparison, tables with `make_viale_tables.py`). Settings: `viale2018/config_viale2018_domain_viale_p85_dir0.yml` |
