@@ -13,7 +13,7 @@ run:
   land_min_fraction: 0.0
   land_subsamples: 4
   domain_filter: auto
-  threshold_file: "../../thresholds/ivt_p85_w2_2001-2016_viale2018_domain.nc"
+  threshold_file: "./ivt_p85_w2_2001-2016_viale2018_domain.nc"   # included in this folder
   threshold_floor: null
 detection:
   ivt_threshold: 350            # NOT used: threshold_file replaces it

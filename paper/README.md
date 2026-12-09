@@ -51,7 +51,9 @@ files). Run them in this order:
    `MyDrive/ERA5_IVT/viale2018_domain_10N-60S_180W-35W_6h_0p25`, and writes the monthly
    85th-percentile field from all those 6-hourly values
    (`MyDrive/ARDATT/Threholds/ivt_p85_w2_2001-2016_viale2018_domain.nc`). The same files
-   are the input of step 2.
+   are the input of step 2. The resulting threshold file is included here
+   (`viale2018/ivt_p85_w2_2001-2016_viale2018_domain.nc`, attribute `sampling: 6h`,
+   9680–9792 samples per cell and month), so this step can be skipped.
 2. `ARDATT_run_viale2018_domain_minpole0.ipynb`: writes the configuration, runs
    AR-DATT 2001–2016 every 6 h (run `viale_p85_dir0`), and writes the comparison figure,
    the per-band statistics and the tables.
@@ -69,5 +71,5 @@ Outside Colab, the same run is
     cd viale2018
     python ../../run_ardatt.py config_viale2018_domain_viale_p85_dir0.yml -q --no-plots
 
-with the IVT components in `../data/viale2018_domain/` and the threshold file in
-`../thresholds/` (both relative to the repository root).
+with the 6-hourly IVT components in `data/viale2018_domain/` (relative to the repository
+root). The configuration reads the threshold file included in `viale2018/`.

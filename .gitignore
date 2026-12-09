@@ -8,3 +8,4 @@ output/
 runs/
 thresholds/
 *.nc
+!paper/viale2018/ivt_p85_w2_2001-2016_viale2018_domain.nc
