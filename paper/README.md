@@ -4,7 +4,7 @@ Valenzuela, Valle and Martinez-Villalobos, *AR-DATT: A lightweight and extensibl
 object-based framework for Atmospheric River detection, tracking and landfall
 diagnostics*, Computers & Geosciences (in preparation).
 
-All results use AR-DATT v2.2 (this release), except the v1.1 column of the
+All results use AR-DATT v2.2 (this release, DOI 10.5281/zenodo.25016147), except the v1.1 column of the
 computational benchmark, which uses AR-DATT v1.1 (https://github.com/rvalenzuelar/AR-DATT,
 tag `v1.1`, DOI 10.5281/zenodo.25012066).
 

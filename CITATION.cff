@@ -3,6 +3,7 @@ message: "If you use this software, please cite the software paper and this rele
 title: "AR-DATT: Atmospheric River Detection and Tracking Tool"
 version: "2.2"
 date-released: "2026-11-06"
+doi: "10.5281/zenodo.25016147"
 license: MIT
 repository-code: "https://github.com/rvalenzuelar/AR-DATT2"
 keywords:
