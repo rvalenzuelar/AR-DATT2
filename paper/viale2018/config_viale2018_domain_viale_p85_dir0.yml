@@ -1,0 +1,43 @@
+# AR-DATT v2.2, Viale et al. (2018) domain, 2001-2016, 6h
+# Run viale_p85_dir0 used for Fig. 8 of the AR-DATT software paper.
+# Same settings as written by ARDATT_run_viale2018_domain_minpole0.ipynb (cell 5),
+# with paths relative to this folder instead of the Google Drive layout.
+#     python ../../run_ardatt.py config_viale2018_domain_viale_p85_dir0.yml -q --no-plots
+run:
+  dates: {start: "2001-01-01 00:00", end: "2016-12-31 18:00", freq: "6h"}
+  ivt_file: "../../data/viale2018_domain/ivt_%Y_%m.nc"   # files with ivt_u and ivt_v
+  shapefile: "../../shp/Chile_continental_dissolved.shp"
+  output_dir: "../../runs/viale2018_domain_6h/viale_p85_dir0/"
+  png_subdir: png
+  label: viale_p85_dir0
+  land_min_fraction: 0.0
+  land_subsamples: 4
+  domain_filter: auto
+  threshold_file: "../../thresholds/ivt_p85_w2_2001-2016_viale2018_domain.nc"
+  threshold_floor: null
+detection:
+  ivt_threshold: 350            # NOT used: threshold_file replaces it
+  smooth_size: 5
+  require_raw_above_threshold: true
+  min_area_km2: 120000
+  min_length_km: 2000
+  min_aspect_ratio: 2
+  connectivity: 8
+  direction_filter: true
+  min_poleward_ivt: 0
+  direction_range: [270, 360]
+  min_direction_coherence: 0.5
+  split_erosion: 1
+tracking:
+  cost: overlap
+  min_overlap: 0.1
+  max_disappeared: 1
+  lineage: true
+  lineage_min_overlap: 0.1
+  boundary_policy: flag
+plot:
+  make_plots: false
+  latlims: [-60.0, 10.0]
+  lonlims: [-180.0, -35.0]
+  coastlines: true
+  dpi: 120
