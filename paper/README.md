@@ -46,16 +46,12 @@ The notebooks run on Google Colab with the files on Google Drive
 (`MyDrive/ARDATT/code/v2.2` for this repository and `MyDrive/ERA5_IVT/...` for the IVT
 files). Run them in this order:
 
-1. `ARDATT_p85_viale2018_domain.ipynb`: downloads 3-hourly IVT components for
-   10°N–60°S, 180–35°W (`MyDrive/ERA5_IVT/viale2018_domain_10N-60S_180W-35W_3h_0p25`) and
-   writes the monthly 85th-percentile field for 2001–2016
-   (`MyDrive/ARDATT/Threholds/ivt_p85_w2_2001-2016_viale2018_domain.nc`). With
-   `HOURS = None` the percentile uses all 3-hourly steps. `HOURS = (0, 6, 12, 18)` uses the
-   6-hourly sampling of Viale et al. PENDING: confirm the setting used for the paper (the
-   `sampling` attribute of the threshold file records it).
-   The run in step 2 reads 6-hourly files from
-   `MyDrive/ERA5_IVT/viale2018_domain_10N-60S_180W-35W_6h_0p25`. PENDING: document how
-   those files were produced.
+1. `ARDATT_p85_viale2018_domain.ipynb`: downloads 6-hourly IVT components (00, 06, 12
+   and 18 UTC) for 10°N–60°S, 180–35°W, 2001–2016, into
+   `MyDrive/ERA5_IVT/viale2018_domain_10N-60S_180W-35W_6h_0p25`, and writes the monthly
+   85th-percentile field from all those 6-hourly values
+   (`MyDrive/ARDATT/Threholds/ivt_p85_w2_2001-2016_viale2018_domain.nc`). The same files
+   are the input of step 2.
 2. `ARDATT_run_viale2018_domain_minpole0.ipynb`: writes the configuration, runs
    AR-DATT 2001–2016 every 6 h (run `viale_p85_dir0`), and writes the comparison figure,
    the per-band statistics and the tables.
